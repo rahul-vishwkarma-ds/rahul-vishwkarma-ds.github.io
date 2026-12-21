@@ -3,12 +3,25 @@ CV_all/
 *.pdf
 *.tex
 
-# Local design-tool scratch (screenshots, caches, per-machine settings)
-.impeccable/review/
-.impeccable/hook.cache.json
-.impeccable/config.local.json
+# Jekyll build output and caches
+_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+
+# Local development
+local/
+Gemfile.lock
+/vendor/
+.bundle/
+node_modules
+package-lock.json
+
+# Built in CI by .github/workflows/jekyll.yml
+assets/js/main.min.js
 
 # OS and editor noise
 .DS_Store
+.vscode/
 *.swp
 __pycache__/

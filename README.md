@@ -1,41 +1,37 @@
 # Rahul Vishwkarma — portfolio
 
-Personal portfolio, live at **https://rahul-vishwkarma-ds.github.io/**.
+Personal website, live at **https://rahul-vishwkarma-ds.github.io/**.
 
-A static site (plain HTML, CSS and a little JavaScript, no build step) styled as an engineering computation pad. Fig. 1 is a small galaxy simulator that runs in the browser.
+Built with the [Academic Pages](https://github.com/academicpages/academicpages.github.io) Jekyll template (MIT, see `LICENSE`) and deployed to GitHub Pages by GitHub Actions on every push to `main`.
 
-## Layout
+## Where things are
 
-```
-index.html              the page
-favicon.svg
-assets/
-  css/site.css          styles
-  js/fig1.js            Fig. 1 galaxy simulator
-  fonts/                Barlow (self-hosted, SIL OFL)
-  img/                  portrait
-notes/
-  fig1-philosophy.md    how the simulator works
-PRODUCT.md              who the site is for, content rules
-DESIGN.md               design system (colours, type, grid, components)
-.impeccable/            design-tool settings and the page's design brief
-.github/workflows/      deploys the site to GitHub Pages
-```
+| To change | Edit |
+|---|---|
+| Name, sidebar bio, location, email, GitHub/LinkedIn links | `_config.yml` (the `author:` block) |
+| Header menu | `_data/navigation.yml` |
+| Home page (About me) | `_pages/about.md` |
+| CV page | `_pages/cv.md` |
+| Projects | `_portfolio/` (one Markdown file each; the number prefix sets the order) |
+| Teaching | `_teaching/` |
+| Profile photo, favicons | `images/` |
+| Fig. 1 galaxy simulator (thesis page) | `assets/js/fig1.js`, styles in `_sass/_fig1.scss`, notes in `notes/fig1-philosophy.md` |
 
-Only `index.html`, `favicon.svg` and `assets/` are published; everything else stays in the repo for reference.
+`PRODUCT.md`, `README.md` and `notes/` are kept out of the published site.
 
 ## Preview locally
 
+Needs Ruby and Bundler (`gem install --user-install bundler`).
+
 ```sh
-python3 -m http.server 8000
+bundle config set --local path vendor/bundle
+bundle install
+npx -y uglify-js assets/js/plugins/jquery.greedy-navigation.js assets/js/_main.js assets/js/theme.js -c -m -o assets/js/main.min.js
+bundle exec jekyll serve
 ```
 
-Run it in this folder, then open http://localhost:8000. Add `?seed=4821` to the URL to get the same galaxies every time.
+Then open http://localhost:4000.
 
-## Update the site
+## Publish a change
 
-Edit the files, then commit and push to `main`. The workflow redeploys in about a minute.
-
-## Credits
-
-Set in [Barlow](https://github.com/jpt/barlow) (SIL Open Font License, see `assets/fonts/OFL.txt`).
+Commit and push to `main`. The workflow in `.github/workflows/jekyll.yml` builds and deploys in a couple of minutes; progress is under the repository's **Actions** tab.

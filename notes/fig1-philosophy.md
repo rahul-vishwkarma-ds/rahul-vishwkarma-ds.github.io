@@ -1,6 +1,6 @@
 # Fig. 1 — "Slow Exposure"
 
-Algorithmic philosophy for the generative figure on the portfolio's first sheet (made with the `algorithmic-art` skill's method; implemented in vanilla canvas in `assets/js/fig1.js`, no p5 dependency, so it sits inside the page's own design instead of the skill's viewer template).
+Algorithmic philosophy for the generative figure on the portfolio's first sheet (made with the `algorithmic-art` skill's method; implemented in vanilla canvas in `assets/js/fig1.js`, shown on the thesis portfolio page, no p5 dependency, so it sits inside the page's own design instead of the skill's viewer template).
 
 **Slow Exposure** holds that a galaxy is never seen, only estimated. Light arrives as signal buried in noise, and an image is what remains after enough frames have been stacked for the shape to win. The figure does not draw galaxies; it simulates observing them. Every stamp is a forward model run once: a Sérsic light profile, I(r) = Iₑ·exp(−bₙ[(r/Rₑ)^(1/n) − 1]), sheared by an axis ratio and rotated by a position angle, sampled on a coarse detector grid with sub-pixel supersampling, convolved with a Gaussian point-spread function, and finally drowned in sky noise. The parameters are drawn from broad, honest priors, never hand-placed, so the contact sheet is a sample from a distribution rather than a composition.
 

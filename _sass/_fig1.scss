@@ -1,0 +1,58 @@
+/* Fig. 1 on the thesis page: synthetic galaxy stamps from assets/js/fig1.js */
+.fig1 {
+  margin: 1.5em 0 2em;
+}
+.fig1__stamps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75em;
+  li { margin: 0; }
+  @media (min-width: 64em) {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 0.5em;
+  }
+}
+.stamp canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  image-rendering: pixelated;
+  background: #0b0c0b;
+  border-radius: 2px;
+}
+.stamp__p {
+  display: block;
+  margin-top: 0.3em;
+  font-size: 0.68em;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  color: var(--global-text-color);
+  white-space: nowrap;
+  span { display: block; }
+}
+.fig1__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em 1em;
+  margin-top: 0.75em;
+  .btn { margin: 0; }
+}
+.fig1__meta {
+  display: flex;
+  gap: 1em;
+  font-size: 0.75em;
+  font-variant-numeric: tabular-nums;
+  color: var(--global-text-color-light);
+}
+.fig1 figcaption {
+  margin-top: 0.75em;
+  font-size: 0.8em;
+  line-height: 1.5;
+  font-family: $sans-serif;
+  color: var(--global-text-color);
+}

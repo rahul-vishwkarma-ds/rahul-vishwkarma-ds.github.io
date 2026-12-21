@@ -1,7 +1,7 @@
 /* Fig. 1, "Slow Exposure": a forward simulator for galaxy postage stamps.
    Sérsic profile -> ellipticity and rotation -> sub-pixel sampling -> Gaussian PSF
    -> sky noise, integrated frame by frame. Seeded: same seed, same galaxies, same noise.
-   Philosophy: notes/fig1-philosophy.md */
+   Philosophy: notes/fig1-philosophy.md (shown on /portfolio/galaxy-morphology/) */
 (() => {
   "use strict";
 
