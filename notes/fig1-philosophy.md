@@ -1,0 +1,13 @@
+# Fig. 1 — "Slow Exposure"
+
+Algorithmic philosophy for the generative figure on the portfolio's first sheet (made with the `algorithmic-art` skill's method; implemented in vanilla canvas in `assets/js/fig1.js`, no p5 dependency, so it sits inside the page's own design instead of the skill's viewer template).
+
+**Slow Exposure** holds that a galaxy is never seen, only estimated. Light arrives as signal buried in noise, and an image is what remains after enough frames have been stacked for the shape to win. The figure does not draw galaxies; it simulates observing them. Every stamp is a forward model run once: a Sérsic light profile, I(r) = Iₑ·exp(−bₙ[(r/Rₑ)^(1/n) − 1]), sheared by an axis ratio and rotated by a position angle, sampled on a coarse detector grid with sub-pixel supersampling, convolved with a Gaussian point-spread function, and finally drowned in sky noise. The parameters are drawn from broad, honest priors, never hand-placed, so the contact sheet is a sample from a distribution rather than a composition.
+
+The motion is the exposure itself. Each stamp begins as a single noisy frame and is integrated frame by frame; the running mean of independent noise realizations shrinks as 1/√k, and the profile emerges from the static the way it does at a telescope. Nothing eases or bounces: the only animation on the page is the statistics converging. With reduced motion requested, the figure is shown already integrated.
+
+Display follows the astronomer's convention, an asinh stretch (after Lupton et al.), so the bright core and the faint wings of a high-n profile are both legible in eight bits of grey. The stamps stay strictly greyscale and pixelated: they are data, not illustration, and the page's two inks never touch them. Occasionally a faint neighbour falls into a cutout, because real cutouts are crowded and a clean field would be a lie of the kind the thesis exists to avoid.
+
+Reproducibility is part of the craft. A 32-bit seed drives a single mulberry32 stream consumed in a fixed order, so a given seed always yields the same galaxies, the same noise and the same final frame; the seed is printed with the figure like a run ID in a lab notebook. Re-simulating draws a new seed and a new exposure. The algorithm should feel meticulously tuned: priors, PSF widths and noise levels chosen so that every draw reads as a plausible survey cutout, neither too clean nor hopelessly faint.
+
+The quiet reference, for those who know it: this is the forward simulator of an amortized simulation-based-inference pipeline, the half of the method that comes before the neural network. The parameters under each stamp are exactly what that network is trained to recover.

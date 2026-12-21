@@ -1,0 +1,14 @@
+# Private: CV sources and PDFs (phone number, cover letter, signature) never belong in this public repo.
+CV_all/
+*.pdf
+*.tex
+
+# Local design-tool scratch (screenshots, caches, per-machine settings)
+.impeccable/review/
+.impeccable/hook.cache.json
+.impeccable/config.local.json
+
+# OS and editor noise
+.DS_Store
+*.swp
+__pycache__/
