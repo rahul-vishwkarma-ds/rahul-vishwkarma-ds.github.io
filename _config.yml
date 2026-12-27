@@ -169,6 +169,9 @@ exclude:
   - PRODUCT.md
   - README.md
   - notes
+  - scripts
+  - tests
+  - DESIGN.md
   - vendor
   - .impeccable
   - "*.sublime-project"
