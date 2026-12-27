@@ -172,6 +172,7 @@ exclude:
   - scripts
   - tests
   - DESIGN.md
+  - CV_all # gitignored; keeps local previews free of CV files
   - vendor
   - .impeccable
   - "*.sublime-project"
