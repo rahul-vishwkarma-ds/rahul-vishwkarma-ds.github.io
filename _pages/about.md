@@ -23,8 +23,8 @@ Current work
 Selected projects
 ======
 
-* [Cosmological parameter estimation with simulation-based inference](/portfolio/cosmological-parameters/): posterior recovery of r = 0.985 with spline normalizing flows in BayesFlow.
-* [Surrogate modelling and uncertainty quantification for solar-sail membranes](/portfolio/solar-sail-surrogate/): a Gaussian process surrogate with 93% lower test MSE than a support vector regression baseline.
+* [Cosmological parameter estimation with simulation-based inference](/portfolio/cosmological-parameters/): estimates that correlate with the true values at 0.95 to 0.98, with an affine coupling flow in BayesFlow.
+* [Surrogate modelling and uncertainty quantification for a sun sail](/portfolio/sun-sail-surrogate/): a Gaussian process trained on 160 simulations predicts the largest stress with a typical error of 24 kPa at around 5,300 kPa.
 * [Hierarchical and spatial Bayesian regression of U.S. violent-crime rates](/portfolio/violent-crime-bayesian/): 12.5% better out-of-sample ELPD than a pooled baseline, in brms and Stan.
 * [Multilevel models for longitudinal growth data](/portfolio/multilevel-growth/): AIC from 7,708 to 4,081 (team project).
 * [Decoding Spotify](/portfolio/decoding-spotify/): statistically significant genre-identity reinforcement (p < 0.01) from a 2 × 3 × 5 factorial experiment.

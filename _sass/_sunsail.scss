@@ -1,0 +1,41 @@
+/* Sun sail project page; the panels, legends and pipeline come from _cosmology.scss. */
+.page__content {
+  --sail-low: #dbe9fb;
+  --sail-high: #0d3c78;
+}
+html[data-theme="dark"] .page__content {
+  --sail-low: #17324f;
+  --sail-high: #b9d6fa;
+}
+
+.cosmo-plot svg, .cosmo-grid svg {
+  .strong { font-weight: bold; }
+  .halo { paint-order: stroke; stroke: var(--cosmo-surface); stroke-width: 4px; stroke-linejoin: round; }
+  .frame { fill: none; stroke: var(--global-border-color); }
+  .margin-bar { fill: var(--global-text-color); fill-opacity: 0.35; }
+  .dot--design { fill-opacity: 0.75; }
+  .dot--2 { fill: var(--cosmo-series-2); fill-opacity: 0.8; }
+  .track { stroke: var(--global-border-color); }
+  .zero { stroke: var(--global-text-color); stroke-width: 1; }
+  .interval--soft { stroke-opacity: 0.35; stroke-width: 10; stroke-linecap: butt; }
+  .guess { fill: var(--cosmo-series-1); stroke: var(--cosmo-surface); stroke-width: 1.5; }
+  .outline { fill: none; stroke: var(--global-text-color); stroke-width: 1.5; }
+  .quantile { stroke: var(--global-text-color); stroke-opacity: 0.5; }
+  .sail-element { fill: color-mix(in oklab, var(--sail-high) var(--share, 0%), var(--sail-low)); stroke: var(--cosmo-surface); stroke-width: 0.3; }
+  .sail-edge { stroke: var(--global-text-color); stroke-width: 1.5; stroke-linecap: round; }
+  .sail-cable { stroke: var(--global-text-color); stroke-width: 1; }
+  .sail-strut { stroke: var(--global-text-color); stroke-width: 3.5; stroke-linecap: round; }
+  .sail-mark { fill: none; stroke: var(--cosmo-series-2); stroke-width: 2.5; }
+}
+
+.cosmo-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cosmo-key--dot { width: 0.65em; height: 0.65em; border-radius: 50%; background: var(--cosmo-series-1); }
+.cosmo-key--dot2 { background: var(--cosmo-series-2); }
+.cosmo-key--outline { width: 0.9em; height: 0.8em; border: 1.5px solid var(--global-text-color); border-bottom: 0; }
+.cosmo-key--soft { width: 1.4em; height: 0.7em; background: var(--cosmo-series-1); opacity: 0.35; }
+.cosmo-key--ramp { width: 6em; height: 0.7em; margin: 0 0.4em; background: linear-gradient(90deg in oklab, var(--sail-low), var(--sail-high)); }
+
+@media (max-width: 640px) {
+  .cosmo-grid--two { grid-template-columns: minmax(0, 1fr); }
+  .cosmo-grid--inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -33,7 +33,7 @@ Projects
 ======
 * [Galaxy morphology with amortized Bayesian inference](/portfolio/galaxy-morphology/) (MSc thesis), 06/2026 – present
 * [Decoding Spotify: the influence of starting songs on recommendations](/portfolio/decoding-spotify/), 10/2025 – 02/2026
-* [Surrogate modelling and uncertainty quantification for solar-sail membranes](/portfolio/solar-sail-surrogate/), 10/2025 – 01/2026
+* [Surrogate modelling and uncertainty quantification for a sun sail](/portfolio/sun-sail-surrogate/), 10/2025 – 01/2026
 * [Multilevel models for longitudinal growth data](/portfolio/multilevel-growth/) (team project), 10/2025 – 03/2026
 * [Cosmological parameter estimation with simulation-based inference](/portfolio/cosmological-parameters/), 04/2025 – 08/2025
 * [Hierarchical and spatial Bayesian regression of U.S. violent-crime rates](/portfolio/violent-crime-bayesian/), 10/2024 – 03/2025

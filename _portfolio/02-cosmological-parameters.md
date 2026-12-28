@@ -115,4 +115,5 @@ One trained network gives fast posteriors that recover all three parameters, wit
 **References:** Kühmichel et al. (2026), *BayesFlow 2: Multi-Backend Amortized Bayesian Inference in Python*, [arXiv:2602.07098](https://arxiv.org/abs/2602.07098) · [CAMB](https://camb.info) (Lewis et al.)
 {: .cosmo-meta}
 
+<script src="{{ base_path }}/assets/js/figures.js" defer></script>
 <script src="{{ base_path }}/assets/js/cosmology.js" defer></script>
