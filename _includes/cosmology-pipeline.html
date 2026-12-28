@@ -1,0 +1,34 @@
+<div class="cosmo-flow">
+  <ol>
+    <li>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path class="flow-axis" d="M8 8V54H58"/><path class="flow-noise" d="M10 44L13 38L16 40L19 30L22 31L25 21L28 24L31 17L34 23L37 23L40 32L43 33L46 42L49 42L52 50L56 49"/><path class="flow-line" d="M10 44C18 34 22 19 30 19S42 38 56 50"/></svg>
+      <strong>Simulator</strong> draws θ from the prior, runs CAMB and adds noise
+    </li>
+    <li class="flow-node">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path class="flow-line" d="M32 14L52 24L32 34L12 24ZM12 32L32 42L52 32M12 40L32 50L52 40"/></svg>
+      <strong>Dataset</strong>
+    </li>
+    <li>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path class="flow-line" d="M8 20H20C32 20 32 44 44 44H54M8 44H20C32 44 32 20 44 20H54"/><path class="flow-line" d="M50 15L56 20L50 25M50 39L56 44L50 49"/><circle class="flow-fill" cx="10" cy="20" r="4"/><rect class="flow-fill" x="6" y="40" width="8" height="8"/></svg>
+      <strong>Adapter</strong> marks θ as inference variables and the spectrum as summary variables
+    </li>
+    <li class="flow-pair">
+      <span class="flow-group">Neural approximator</span>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path class="flow-noise" d="M12 14L32 23M12 14L32 41M12 32L32 23M12 32L32 41M12 50L32 23M12 50L32 41M32 23L52 32M32 41L52 32"/><circle class="flow-fill" cx="12" cy="14" r="5"/><circle class="flow-fill" cx="12" cy="32" r="5"/><circle class="flow-fill" cx="12" cy="50" r="5"/><circle class="flow-fill" cx="32" cy="23" r="5"/><circle class="flow-fill" cx="32" cy="41" r="5"/><circle class="flow-summary" cx="52" cy="32" r="6"/></svg>
+      <strong>Summary network</strong> a CNN encodes the spectrum into 32 numbers
+    </li>
+    <li>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path class="flow-base" d="M6 6C6 20 22 22 22 32S6 44 6 58Z"/><path class="flow-noise" d="M26 26L38 30M26 32H38M26 38L38 34"/><path class="flow-post" d="M42 22C42 29 60 28 60 32S42 35 42 42Z"/></svg>
+      <strong>Inference network</strong> an affine coupling flow approximates the posterior
+    </li>
+    <li class="flow-node">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path class="flow-post" d="M10 48C24 48 24 16 32 16S40 48 54 48Z"/></svg>
+      <strong>Estimates</strong>
+    </li>
+    <li>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path class="flow-axis" d="M8 8V56H56"/><path class="flow-noise" d="M8 56L56 8"/><g class="flow-dots"><circle cx="16" cy="46" r="2.6"/><circle cx="21" cy="45" r="2.6"/><circle cx="25" cy="36" r="2.6"/><circle cx="31" cy="35" r="2.6"/><circle cx="34" cy="27" r="2.6"/><circle cx="41" cy="26" r="2.6"/><circle cx="44" cy="17" r="2.6"/><circle cx="51" cy="15" r="2.6"/></g></svg>
+      <strong>Diagnostics</strong> check recovery and calibration
+    </li>
+  </ol>
+  <p class="cosmo-source">Adapted from Figure 2 in <a href="https://arxiv.org/abs/2602.07098">Kühmichel et al. (2026)</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</div>

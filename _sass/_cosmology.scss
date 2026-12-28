@@ -1,0 +1,197 @@
+/* Cosmology project page: demo, flow diagram and figures. */
+.page__content {
+  --cosmo-surface: #fff;
+  --cosmo-series-1: #2a78d6;
+  --cosmo-series-2: #eb6834;
+  --cosmo-bar-opacity: 0.45;
+}
+
+html[data-theme="dark"] .page__content {
+  --cosmo-surface: #262626;
+  --cosmo-series-1: #3987e5;
+  --cosmo-series-2: #d95926;
+  --cosmo-bar-opacity: 0.65;
+}
+
+.page__content .cosmo-meta { font-size: 0.8em; }
+.page__content .cosmo-lead { font-size: 1.15em; }
+
+.cosmo-demo, .cosmo-diagnostics { margin: 1em 0 1.5em; }
+
+.cosmo-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 1em; margin-bottom: 0.75em; font-size: 0.85em; }
+.cosmo-button {
+  background: var(--global-text-color);
+  color: var(--global-bg-color);
+  border: 0;
+  border-radius: 4px;
+  padding: 0.55em 1.2em;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+.cosmo-button:hover { opacity: 0.85; }
+.cosmo-button:focus-visible, .cosmo-maths summary:focus-visible { outline: 3px solid var(--cosmo-series-1); outline-offset: 2px; }
+
+.page__content figure.cosmo-panel {
+  display: block;
+  margin: 0 0 0.75em;
+  padding: 0.75em;
+  background: var(--cosmo-surface);
+  border: 1px solid var(--global-border-color);
+  border-radius: 4px;
+
+  figcaption { margin: 0 0 0.5em; font-size: 0.75em; font-family: inherit; color: var(--global-text-color); }
+}
+
+.cosmo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75em; }
+.cosmo-param { display: block; font-size: 0.75em; font-weight: bold; line-height: 1.3; }
+.cosmo-estimate { display: block; font-size: 1.15em; font-weight: bold; font-variant-numeric: tabular-nums; }
+.cosmo-detail { display: block; font-size: 0.7em; line-height: 1.4; font-variant-numeric: tabular-nums; }
+
+.cosmo-plot, .cosmo-grid > div { min-width: 0; }
+// text stays in front of posteriors that are taller than their plot
+.cosmo-panel figcaption, .cosmo-param, .cosmo-estimate, .cosmo-detail { position: relative; z-index: 1; }
+
+.cosmo-plot svg, .cosmo-grid svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  font-family: inherit;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  touch-action: pan-y;
+
+  text { fill: var(--global-text-color); }
+  .axis { stroke: var(--global-text-color); stroke-opacity: 0.35; stroke-width: 1; }
+  .line { fill: none; stroke: var(--cosmo-series-1); stroke-width: 1.5; stroke-linejoin: round; }
+  .line--2 { stroke: var(--cosmo-series-2); }
+  .line--clean { stroke: var(--cosmo-series-2); stroke-width: 2; }
+  .line--noisy { stroke: var(--global-text-color); stroke-opacity: 0.45; stroke-width: 1; }
+  .prior-area { fill: var(--global-text-color); fill-opacity: 0.16; }
+  .prior-line { fill: none; stroke: var(--global-text-color); stroke-opacity: 0.6; stroke-width: 1.5; }
+  .sample { fill: var(--global-text-color); stroke: var(--cosmo-surface); stroke-width: 2; }
+  .bar, .dot { fill: var(--cosmo-series-1); }
+  .bar { fill-opacity: var(--cosmo-bar-opacity); }
+  .dot { fill-opacity: 0.35; }
+  .truth { stroke: var(--global-text-color); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .diagonal { stroke: var(--global-text-color); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .interval { stroke: var(--cosmo-series-1); stroke-width: 4; stroke-linecap: round; }
+  .band { fill: var(--global-text-color); fill-opacity: 0.12; }
+  .cursor { fill: none; stroke: var(--global-text-color); stroke-width: 1; }
+}
+
+.cosmo-legend { display: flex; flex-wrap: wrap; gap: 0.2em 1.2em; margin-top: 0.3em; }
+.cosmo-key { display: inline-block; vertical-align: middle; margin-right: 0.4em; }
+.cosmo-key--clean { width: 1.4em; height: 2px; background: var(--cosmo-series-2); }
+.cosmo-key--noisy { width: 1.4em; height: 2px; background: var(--global-text-color); opacity: 0.45; }
+.cosmo-key--prior { width: 1em; height: 0.7em; border: 1.5px solid var(--global-text-color); background: var(--global-border-color); opacity: 0.6; }
+.cosmo-key--bar { width: 0.8em; height: 0.8em; background: var(--cosmo-series-1); opacity: var(--cosmo-bar-opacity); }
+.cosmo-key--truth { width: 0; height: 1.1em; border-left: 2px dashed var(--global-text-color); }
+.cosmo-key--interval { width: 1.4em; height: 4px; border-radius: 2px; background: var(--cosmo-series-1); }
+
+.cosmo-tip {
+  position: absolute;
+  z-index: 20;
+  pointer-events: none;
+  background: var(--global-text-color);
+  color: var(--global-bg-color);
+  border-radius: 4px;
+  padding: 0.3em 0.6em;
+  font-size: 12px;
+  line-height: 1.35;
+  white-space: pre;
+}
+
+.page__content .cosmo-flow {
+  --flow-gap: 1.3rem;
+  --flow-icon: 5.2rem;
+  margin: 2.2em 0 1.2em;
+
+  ol { display: flex; align-items: flex-start; gap: var(--flow-gap); list-style: none; margin: 0; padding: 0; }
+  li { position: relative; flex: 1 1 0; min-width: 0; margin: 0; font-size: 0.72em; line-height: 1.4; }
+  li strong { display: block; font-size: 1.1em; }
+  svg {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: var(--flow-icon);
+    margin-bottom: 0.5em;
+    padding: 0.6em;
+    border: 1px solid var(--global-dark-border-color);
+    border-radius: 4px;
+    background: var(--cosmo-surface);
+  }
+  li + li::before {
+    content: "→";
+    position: absolute;
+    left: calc(-1 * var(--flow-gap));
+    width: var(--flow-gap);
+    top: calc(var(--flow-icon) / 2);
+    transform: translateY(-50%);
+    text-align: center;
+  }
+
+  // the data between the steps
+  .flow-node { flex: 0 0 3.4rem; text-align: center; }
+  .flow-node svg { height: 3.4rem; margin: calc((var(--flow-icon) - 3.4rem) / 2) 0 0.3em; border-radius: 50%; }
+
+  .flow-group {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    width: calc(200% + var(--flow-gap));
+    margin-bottom: 0.4em;
+    border-bottom: 1px solid var(--global-dark-border-color);
+    text-align: center;
+  }
+
+  .flow-axis, .flow-noise, .flow-line { fill: none; stroke: var(--global-text-color); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+  .flow-axis, .flow-noise { stroke-opacity: 0.45; stroke-width: 1; }
+  .flow-fill, .flow-dots { fill: var(--global-text-color); }
+  .flow-base { fill: var(--global-text-color); fill-opacity: 0.45; }
+  .flow-summary { fill: var(--cosmo-series-2); }
+  .flow-post, .flow-dots { fill: var(--cosmo-series-1); }
+}
+.page__content .cosmo-source { margin: 0.8em 0 0; font-size: 0.72em; }
+
+.cosmo-network {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75em;
+  margin: 1em 0;
+
+  svg { display: block; width: 100%; height: auto; overflow: visible; font-family: inherit; font-size: 11px; }
+  text { fill: var(--global-text-color); text-anchor: middle; }
+  .net-note { font-size: 10px; }
+  .net-data { fill: var(--global-text-color); fill-opacity: 0.45; }
+  .net-layer { fill: var(--global-text-color); fill-opacity: 0.1; stroke: var(--global-text-color); stroke-opacity: 0.5; }
+  .net-summary { fill: var(--cosmo-series-2); }
+  .net-out { fill: var(--cosmo-series-1); }
+  .net-arrow { fill: none; stroke: var(--global-text-color); stroke-opacity: 0.7; }
+  .net-head { fill: var(--global-text-color); }
+}
+
+.page__content .cosmo-status { font-size: 0.85em; }
+.page__content table.cosmo-table { display: table; width: 100%; font-variant-numeric: tabular-nums; }
+.page__content table.cosmo-table tbody th { font-weight: normal; text-align: left; background: none; color: inherit; border: 1px solid var(--global-border-color); }
+.page__content table.cosmo-table thead th { background: var(--cosmo-surface); color: var(--global-text-color); }
+
+.cosmo-maths { margin: 1em 0; border: 1px solid var(--global-border-color); border-radius: 4px; padding: 0.6em 0.9em; font-size: 0.9em; }
+.cosmo-maths summary { cursor: pointer; font-weight: bold; }
+.page__content .cosmo-formula { text-align: center; overflow-x: auto; }
+
+@media (max-width: 640px) {
+  .cosmo-grid, .cosmo-network { grid-template-columns: minmax(0, 1fr); }
+  .page__content .cosmo-flow {
+    --flow-icon: 4.6rem;
+    margin-top: 1em;
+
+    ol { display: grid; gap: 1.6rem; }
+    li, .flow-node { display: grid; grid-template-columns: var(--flow-icon) minmax(0, 1fr); column-gap: 1em; align-content: center; text-align: left; font-size: 0.8em; }
+    li svg { grid-row: 1 / span 3; margin: 0; }
+    .flow-node svg { width: 3rem; height: 3rem; margin: 0 auto; }
+    .flow-node strong { align-self: center; }
+    li + li::before { content: "↓"; left: 0; width: var(--flow-icon); top: -0.8rem; }
+    .flow-group { position: static; grid-column: 2; width: auto; margin: 0 0 0.3em; text-align: left; }
+  }
+}

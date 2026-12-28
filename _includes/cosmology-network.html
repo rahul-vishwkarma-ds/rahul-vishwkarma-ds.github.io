@@ -1,0 +1,67 @@
+<div class="cosmo-network">
+  <figure class="cosmo-panel">
+    <figcaption><strong>Summary network.</strong> A 1D CNN. Height is the length of the signal, width the number of channels.</figcaption>
+    <svg viewBox="0 0 350 224" role="img" aria-label="CNN: spectrum 256 by 1, then convolution and pooling to 128 by 32, to 64 by 64, a convolution to 64 by 32, then averaging and a dense layer to 32 summaries.">
+      <defs><marker id="net-head" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto"><path class="net-head" d="M0 0L6 3L0 6Z"/></marker></defs>
+      <rect class="net-data" x="26" y="37" width="8" height="150" rx="2"/>
+      <text x="30" y="30">256 × 1</text>
+      <text class="net-note" x="30" y="204">spectrum</text>
+      <path class="net-arrow" d="M39 112H70" marker-end="url(#net-head)"/>
+      <rect class="net-layer" x="76" y="62" width="24" height="100" rx="2"/>
+      <text x="88" y="55">128 × 32</text>
+      <text class="net-note" x="88" y="204">conv +</text>
+      <text class="net-note" x="88" y="217">pool</text>
+      <path class="net-arrow" d="M105 112H136" marker-end="url(#net-head)"/>
+      <rect class="net-layer" x="142" y="81" width="40" height="62" rx="2"/>
+      <text x="162" y="74">64 × 64</text>
+      <text class="net-note" x="162" y="204">conv +</text>
+      <text class="net-note" x="162" y="217">pool</text>
+      <path class="net-arrow" d="M187 112H218" marker-end="url(#net-head)"/>
+      <rect class="net-layer" x="224" y="81" width="24" height="62" rx="2"/>
+      <text x="236" y="74">64 × 32</text>
+      <text class="net-note" x="236" y="204">conv</text>
+      <path class="net-arrow" d="M253 112H284" marker-end="url(#net-head)"/>
+      <rect class="net-summary" x="290" y="90" width="8" height="44" rx="2"/>
+      <text x="294" y="83">32</text>
+      <text class="net-note" x="294" y="204">average +</text>
+      <text class="net-note" x="294" y="217">dense</text>
+    </svg>
+  </figure>
+  <figure class="cosmo-panel">
+    <figcaption><strong>Inference network.</strong> An affine coupling flow: six invertible layers map a standard normal base distribution to the posterior, conditioned on the summaries.</figcaption>
+    <svg viewBox="0 0 350 224" role="img" aria-label="Affine coupling flow: three standard normal values pass through six coupling layers, each given the 32 summaries, and come out as one posterior sample of H0, matter density and spectral index.">
+      <text x="24" y="84">normal</text><text class="net-note" x="24" y="149">3 values</text>
+      <circle class="net-data" cx="24" cy="96" r="6"/>
+      <circle class="net-data" cx="24" cy="112" r="6"/>
+      <circle class="net-data" cx="24" cy="128" r="6"/>
+      <path class="net-arrow" d="M36 112H56" marker-end="url(#net-head)"/>
+      <rect class="net-layer" x="64" y="77" width="25" height="70" rx="2"/>
+      <text x="76.5" y="116">1</text>
+      <path class="net-arrow" d="M76.5 44V70" marker-end="url(#net-head)"/>
+      <rect class="net-layer" x="97" y="77" width="25" height="70" rx="2"/>
+      <text x="109.5" y="116">2</text>
+      <path class="net-arrow" d="M109.5 44V70" marker-end="url(#net-head)"/>
+      <rect class="net-layer" x="130" y="77" width="25" height="70" rx="2"/>
+      <text x="142.5" y="116">3</text>
+      <path class="net-arrow" d="M142.5 44V70" marker-end="url(#net-head)"/>
+      <rect class="net-layer" x="163" y="77" width="25" height="70" rx="2"/>
+      <text x="175.5" y="116">4</text>
+      <path class="net-arrow" d="M175.5 44V70" marker-end="url(#net-head)"/>
+      <rect class="net-layer" x="196" y="77" width="25" height="70" rx="2"/>
+      <text x="208.5" y="116">5</text>
+      <path class="net-arrow" d="M208.5 44V70" marker-end="url(#net-head)"/>
+      <rect class="net-layer" x="229" y="77" width="25" height="70" rx="2"/>
+      <text x="241.5" y="116">6</text>
+      <path class="net-arrow" d="M241.5 44V70" marker-end="url(#net-head)"/>
+      <rect class="net-summary" x="64" y="34" width="190" height="10" rx="2"/>
+      <text x="159" y="26">32 summaries from the CNN</text>
+      <text class="net-note" x="159" y="167">6 affine coupling layers</text>
+      <text class="net-note" x="159" y="181">each with two small networks, 2 × 128 units</text>
+      <path class="net-arrow" d="M259 112H279" marker-end="url(#net-head)"/>
+      <text x="314" y="78">posterior</text>
+      <circle class="net-out" cx="294" cy="96" r="6"/><text x="306" y="100" style="text-anchor:start">H₀</text>
+      <circle class="net-out" cx="294" cy="112" r="6"/><text x="306" y="116" style="text-anchor:start">Ωₘ</text>
+      <circle class="net-out" cx="294" cy="128" r="6"/><text x="306" y="132" style="text-anchor:start">nₛ</text>
+    </svg>
+  </figure>
+</div>
