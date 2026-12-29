@@ -15,7 +15,7 @@ redirect_from:
 A sun sail must carry snow without tearing. How large does the stress in its membrane get when the load, the pre-stress and the material are uncertain?
 {: .cosmo-lead}
 
-A finite element model answers this for one set of inputs at a time. We trained surrogate models on 160 simulations. The one we chose, a Gaussian process, predicts the maximal stress of the 40 test points with a typical error of 13 kPa, at stresses around 5,300 kPa.
+A finite element model answers this for one set of inputs at a time. We trained surrogate models on 160 simulations. The one we chose, a Gaussian process, was tested on 40 simulations it had not seen. Its predictions of the maximal stress are typically off by 13 kPa, while the mean stress is about 5,300 kPa.
 
 ## Pipeline
 
