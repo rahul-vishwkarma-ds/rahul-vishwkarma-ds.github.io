@@ -15,7 +15,7 @@ redirect_from:
 A sun sail must carry snow without tearing. How large does the stress in its membrane get when the load, the pre-stress and the material are uncertain?
 {: .cosmo-lead}
 
-A finite element model answers this for one set of inputs at a time. We trained surrogate models on 160 simulations. The best one, a Gaussian process, predicts the largest stress with a typical error of 24 kPa at stresses around 5,300 kPa, and reproduces the whole stress distribution.
+A finite element model answers this for one set of inputs at a time. We trained surrogate models on 160 simulations. The one we chose, a Gaussian process, predicts the maximal stress of the 40 test points with a typical error of 13 kPa, at stresses around 5,300 kPa.
 
 ## Pipeline
 
@@ -23,47 +23,45 @@ A finite element model answers this for one set of inputs at a time. We trained 
 
 ## Design of experiments
 
-We could run at most 200 simulations, so the points had to be chosen well. A Latin hypercube covers every input evenly. A genetic algorithm then spreads the points out in all six dimensions.
+Our budget was <i>n</i><sub>max</sub> = 200 simulations, so every point had to count. A Latin hypercube covers each input evenly, but its points can still be close together in six dimensions. A genetic algorithm therefore moves them apart: it makes the force between them, seen as electric charges, as small as possible.
 
 <div class="cosmo-diagnostics" data-sail-design data-src="{{ base_path }}/assets/data/sun-sail-surrogate/design.json">
   <p class="cosmo-status" data-status hidden>Loading the figures…</p>
   <div data-body hidden>
     <figure class="cosmo-panel">
-      <figcaption><strong>Three ways to place 200 points.</strong> Two of the six inputs are shown. The grey bars count the points along each input: equal bars mean even coverage. The force treats the points as electric charges in all six dimensions; lower means better spread.</figcaption>
-      <div class="cosmo-grid" data-designs></div>
-    </figure>
-    <figure class="cosmo-panel">
-      <figcaption><strong>From the design to the simulations.</strong> Left: the best design in each generation. Right: the same points as real input values. 160 train the models, 40 test them.</figcaption>
+      <figcaption><strong>The design in three of the six inputs.</strong> The project used 200 points; with fewer points, the effect is easier to see. The optimisation starts from a random Latin hypercube and ends with no close points. Drag a cube to turn it.
+        <span class="cosmo-legend"><span><i class="cosmo-key cosmo-key--dot cosmo-key--close"></i>closer than <span data-limit></span> to another point in 6D</span></span></figcaption>
       <div class="cosmo-grid cosmo-grid--two">
-        <div><span class="cosmo-param">Genetic algorithm</span><div class="cosmo-plot" data-force></div></div>
-        <div><span class="cosmo-param">Simulated points</span><span class="cosmo-legend cosmo-detail"><span><i class="cosmo-key cosmo-key--dot"></i>training</span> <span><i class="cosmo-key cosmo-key--dot cosmo-key--dot2"></i>test</span></span><div class="cosmo-plot" data-points></div></div>
+        <div><span class="cosmo-param">Random points</span><span class="cosmo-detail" data-random-text></span><div class="sail-choice" role="group" aria-label="Number of points"><span class="cosmo-detail">points</span><button type="button" class="cosmo-button" data-size="10" aria-pressed="false">10</button><button type="button" class="cosmo-button" data-size="20" aria-pressed="false">20</button><button type="button" class="cosmo-button" data-size="50" aria-pressed="true">50</button><button type="button" class="cosmo-button" data-size="100" aria-pressed="false">100</button><button type="button" class="cosmo-button" data-size="200" aria-pressed="false">200</button></div><div data-random></div><div data-random-distances></div></div>
+        <div><span class="cosmo-param" data-name>Latin hypercube</span><span class="cosmo-detail" data-moving-text></span><div class="sail-choice"><button type="button" class="cosmo-button cosmo-button--main" data-optimize>Optimise</button><button type="button" class="cosmo-button" data-replay disabled>Replay</button></div><div data-moving></div><div data-moving-distances></div></div>
       </div>
+      <div class="cosmo-plot" data-force></div>
     </figure>
   </div>
 </div>
 
 ## Surrogate models
 
-We compared the models on 1,000 further simulations with randomly drawn inputs. The Gaussian process has the smallest error, but the polynomial is about as good: the difference is too small to be sure. The support vector regression is far behind, mostly because our tuning grid was too small.
+We split the 200 points into 160 for training and 40 for testing. The Gaussian process has the smallest error on both. On the test points it is clearly better than the polynomial, but not certainly better than the support vector regression. It also gives the uncertainty of each prediction, so we chose it.
 
-| Model | MSE (kPa²) | RMSE (kPa) | Largest error (kPa) |
+| Model | MSE training (kPa²) | MSE test (kPa²) | RMSE test (kPa) |
 |---|---|---|---|
-| Gaussian process | 582 | 24 | 328 |
-| Polynomial of degree 2 | 637 | 25 | 205 |
-| Support vector regression | 8,633 | 93 | 847 |
-{: .cosmo-table}
+| Gaussian process | 111 | 157 | 12.5 |
+| Polynomial of degree 2 | 363 | 399 | 20.0 |
+| Support vector regression | 121 | 273 | 16.5 |
+{: .cosmo-table .cosmo-table--best}
 
 <div class="cosmo-diagnostics" data-sail-models data-src="{{ base_path }}/assets/data/sun-sail-surrogate/models.json">
   <p class="cosmo-status" data-status hidden>Loading the figures…</p>
   <div data-body hidden>
     <figure class="cosmo-panel">
-      <figcaption><strong>Errors on the check points.</strong> 47 of the 1,000 points lie outside the training range in at least one input. There, all three models are less accurate.
-        <span class="cosmo-legend"><span><i class="cosmo-key cosmo-key--dot"></i>inside the training range</span> <span><i class="cosmo-key cosmo-key--dot cosmo-key--dot2"></i>outside</span></span></figcaption>
-      <div class="cosmo-grid" data-errors></div>
+      <figcaption><strong>Residuals of the 200 points.</strong>
+        <span class="cosmo-legend"><span><i class="cosmo-key cosmo-key--dot"></i>training (160)</span> <span><i class="cosmo-key cosmo-key--dot cosmo-key--test"></i>test (40)</span></span></figcaption>
+      <div class="cosmo-grid" data-residuals></div>
     </figure>
   </div>
   <noscript>
-    <img src="{{ base_path }}/images/projects/sun-sail-surrogate/errors.png" alt="Simulated minus predicted stress of the three models on 1,000 check points; the errors of the support vector regression are much larger.">
+    <img src="{{ base_path }}/images/projects/sun-sail-surrogate/residuals.png" alt="Residuals of the three models on the 160 training and 40 test points against the predicted stress; most are below 50 kPa.">
   </noscript>
 </div>
 
@@ -73,28 +71,31 @@ We compared the models on 1,000 further simulations with randomly drawn inputs. 
   <p class="cosmo-status" data-status hidden>Loading the examples…</p>
   <div data-body hidden>
     <div class="cosmo-controls">
-      <button type="button" class="cosmo-button" data-next>Draw new conditions</button>
+      <button type="button" class="cosmo-button" data-next>Next test point</button>
       <span data-which aria-live="polite"></span>
     </div>
     <figure class="cosmo-panel">
-      <figcaption><strong>1. Draw the inputs.</strong> Each curve is the distribution of one input. Marker: this case.</figcaption>
+      <figcaption><strong>1. Inputs.</strong> Each curve is the marginal distribution of one input. Marker: this test point.</figcaption>
       <div class="cosmo-grid cosmo-grid--inputs" data-inputs></div>
     </figure>
     <figure class="cosmo-panel">
-      <figcaption><strong>2. Simulate the sail.</strong> The colour shows the stress in each part of the membrane. The circle marks the largest one.
+      <figcaption><strong>2. Simulate the sail.</strong> The colour shows the stress in each part of the membrane. The circle marks the largest one. Each test point has its own load and pre-stress, so the stress changes too. The colour scale is the same for all test points. Drag the sail to turn it.
         <span class="cosmo-legend"><span>stress <span data-low></span><i class="cosmo-key cosmo-key--ramp"></i><span data-high></span></span></span>
       </figcaption>
-      <div class="cosmo-plot" data-sail></div>
+      <div class="sail-view">
+        <div class="sail-zoom"><button type="button" class="cosmo-button" data-zoom="1.25" aria-label="Zoom in">+</button><button type="button" class="cosmo-button" data-zoom="0.8" aria-label="Zoom out">−</button></div>
+        <div class="cosmo-plot" data-sail></div>
+      </div>
     </figure>
     <figure class="cosmo-panel">
-      <figcaption><strong>3. Predict the largest stress.</strong> The models only see the six inputs. Only the Gaussian process also gives an interval.
+      <figcaption><strong>3. Predict the largest stress.</strong> The models only see the six inputs. The Gaussian process gives a normal distribution, the others only one number.
         <span class="cosmo-legend"><span><i class="cosmo-key cosmo-key--dot"></i>prediction</span> <span><i class="cosmo-key cosmo-key--soft"></i>95% interval</span> <span><i class="cosmo-key cosmo-key--truth"></i>simulation</span></span>
       </figcaption>
       <div class="cosmo-plot" data-predict></div>
     </figure>
     <figure class="cosmo-panel">
-      <figcaption><strong>4. Place it in the distribution.</strong> 95% of the predicted stresses lie between 4,238 and 6,649 kPa. The predictions match the simulations closely.
-        <span class="cosmo-legend"><span><i class="cosmo-key cosmo-key--bar"></i>10,000 predictions</span> <span><i class="cosmo-key cosmo-key--outline"></i>1,000 simulations</span> <span><i class="cosmo-key cosmo-key--truth"></i>this case</span></span>
+      <figcaption><strong>4. Marginal distribution of <i>σ</i><sub>mem,max</sub>.</strong> We draw 10,000 random inputs and predict the stress with the Gaussian process. 95% of the predictions lie between 4,231 and 6,656 kPa. The stress is positive and right-skewed, so we fitted a lognormal and a gamma distribution. Both fit well; the lognormal has the lower AIC (156,576 against 156,640).
+        <span class="cosmo-legend"><span><i class="cosmo-key cosmo-key--bar cosmo-key--response"></i>10,000 predictions</span> <span><i class="cosmo-key cosmo-key--lognormal"></i>lognormal</span> <span><i class="cosmo-key cosmo-key--gamma"></i>gamma</span> <span><i class="cosmo-key cosmo-key--here"></i>this test point</span></span>
       </figcaption>
       <div class="cosmo-plot" data-distribution></div>
     </figure>
@@ -103,23 +104,23 @@ We compared the models on 1,000 further simulations with randomly drawn inputs. 
 
 <details class="cosmo-maths">
   <summary>The maths</summary>
-  <p><strong>Design.</strong> The genetic algorithm makes the force between the points \(u_i \in [0, 1]^6\) as small as possible:</p>
-  <div class="cosmo-formula">\[G(L) = \sum_{i=1}^{n} \sum_{j=i+1}^{n} \frac{1}{\lVert u_i - u_j \rVert^2}\]</div>
+  <p><strong>Design.</strong> The genetic algorithm makes the force between the points \(u_i \in [0, 1]^p\) of a Latin hypercube \(L\) as small as possible, with \(n = n_{\max} = 200\) and \(p = 6\):</p>
+  <div class="cosmo-formula">\[G(L) = \sum_{i=1}^{n} \sum_{i'=i+1}^{n} \frac{1}{\lVert u_i - u_{i'} \rVert^2}\]</div>
   <p>The inverse distribution function of each input then turns a coordinate into a real input value:</p>
   <div class="cosmo-formula">\[x_{ij} = F_j^{-1}(u_{ij})\]</div>
-  <p><strong>Gaussian process.</strong> The kernel says how similar the stresses at two input points are:</p>
-  <div class="cosmo-formula">\[k(x, x') = c \, \exp\!\left(-\frac{\lVert x - x' \rVert^2}{2 \ell^2}\right)\]</div>
-  <p>The mean and the variance of a prediction at \(x_*\) are:</p>
-  <div class="cosmo-formula">\[\begin{aligned} \mu_* &= k_*^\top (K + \sigma^2 I)^{-1} y \\ \sigma_*^2 &= k(x_*, x_*) - k_*^\top (K + \sigma^2 I)^{-1} k_* \end{aligned}\]</div>
+  <p><strong>Gaussian process.</strong> The kernel says how similar the stresses at two input points are. Every input \(j\) has its own length scale \(\sigma_j\), because the stress reacts faster to some inputs than to others:</p>
+  <div class="cosmo-formula">\[k(x_i, x_{i'}) = c \, \exp\!\left(-\sum_{j=1}^{p} \frac{(x_{ij} - x_{i'j})^2}{2 \sigma_j^2}\right)\]</div>
+  <p>The mean and the covariance of the predictions at the inputs \(X_*\) are:</p>
+  <div class="cosmo-formula">\[\begin{aligned} \bar{f}_* &= K(X_*, X) \, [K(X, X) + \sigma_n^2 I]^{-1} y \\ \operatorname{cov}(f_*) &= K(X_*, X_*) - K(X_*, X) \, [K(X, X) + \sigma_n^2 I]^{-1} K(X, X_*) \end{aligned}\]</div>
 </details>
 
 ## Conclusion
 
-160 well-chosen simulations are enough to predict the stress and its distribution.
+200 well-chosen simulations are enough to train an accurate surrogate, which then gives the distribution of the maximal stress.
 
-**Limits:** Outside the training range, the Gaussian process is too sure of itself: its 95% intervals contain only 87% of the simulated stresses there. It also predicts most of the very high stresses too low. One simulation takes only 0.3 seconds, so a surrogate is not strictly needed here, but that let us check it against 1,000 real simulations.
+**Limits:** All results rest on one design and one split. The lognormal distribution is a convenient approximation, not a proven law.
 
-**Note on the report:** Our submitted report called the structure a solar sail; it is a sun sail. Its design was too narrow because of a wrong formula, and its AIC did not measure the fit. Both are corrected here. The original simulator belonged to the course, so it was rebuilt; it matches all 200 course results within 0.5 kPa.
+**Note on the report:** Our submitted report called the structure a solar sail; it is a sun sail. Its design was too narrow because of a wrong formula, its AIC did not measure the fit, its support vector regression was far behind because the stress was not scaled, and its Gaussian process had only one length scale for all inputs. All four are corrected here. The original simulator belonged to the course, so it was rebuilt; it matches all 200 course results within 0.5 kPa.
 
 **Tools:** Python, scikit-learn, Kratos Multiphysics.
 **Reference:** [Liefvendahl & Stocki (2006)](https://doi.org/10.1016/j.jspi.2005.01.007), optimised Latin hypercubes.

@@ -2,36 +2,70 @@
 .page__content {
   --sail-low: #dbe9fb;
   --sail-high: #0d3c78;
+  --sail-best: #12996a; // the best model
+  --sail-test: #d03b3b;
+  --sail-design: #7a5cd6; // the optimisation has its own two colours
+  --sail-close: #c2850c;
 }
 html[data-theme="dark"] .page__content {
   --sail-low: #17324f;
   --sail-high: #b9d6fa;
+  --sail-best: #199e70;
+  --sail-test: #e05555;
+  --sail-design: #9085e9;
+  --sail-close: #c98a12;
 }
 
 .cosmo-plot svg, .cosmo-grid svg {
   .strong { font-weight: bold; }
   .halo { paint-order: stroke; stroke: var(--cosmo-surface); stroke-width: 4px; stroke-linejoin: round; }
-  .frame { fill: none; stroke: var(--global-border-color); }
-  .margin-bar { fill: var(--global-text-color); fill-opacity: 0.35; }
-  .dot--design { fill-opacity: 0.75; }
-  .dot--2 { fill: var(--cosmo-series-2); fill-opacity: 0.8; }
+  .dot--design { fill: var(--sail-design); fill-opacity: 0.8; }
+  .bar--design { fill: var(--sail-design); }
+  .line--design { stroke: var(--sail-design); }
+  .dot--close, .bar--close { fill: var(--sail-close); }
+  .cube-side { stroke: var(--global-text-color); stroke-opacity: 0.35; }
+  .dot--training { fill-opacity: 0.6; }
+  .dot--test { fill: var(--sail-test); fill-opacity: 0.85; }
+  .guess { fill: var(--cosmo-series-1); stroke: var(--cosmo-surface); stroke-width: 1.5; }
+  .bar--response { fill-opacity: 0.35; } // light, so that the fitted densities stand out
   .track { stroke: var(--global-border-color); }
   .zero { stroke: var(--global-text-color); stroke-width: 1; }
-  .interval--soft { stroke-opacity: 0.35; stroke-width: 10; stroke-linecap: butt; }
-  .guess { fill: var(--cosmo-series-1); stroke: var(--cosmo-surface); stroke-width: 1.5; }
-  .outline { fill: none; stroke: var(--global-text-color); stroke-width: 1.5; }
+  .bell-area { fill: var(--cosmo-series-1); fill-opacity: 0.35; }
+  .bell-line { fill: none; stroke: var(--cosmo-series-1); stroke-width: 2; }
+  .fit { fill: none; stroke: var(--global-text-color); stroke-width: 2; }
+  .fit--gamma { stroke: var(--cosmo-series-2); stroke-dasharray: 6 4; }
   .quantile { stroke: var(--global-text-color); stroke-opacity: 0.5; }
-  .sail-element { fill: color-mix(in oklab, var(--sail-high) var(--share, 0%), var(--sail-low)); stroke: var(--cosmo-surface); stroke-width: 0.3; }
+  .sail-element { fill: color-mix(in oklab, var(--sail-high) var(--share, 0%), var(--sail-low)); stroke: var(--cosmo-surface); stroke-width: 0.3; stroke-linejoin: round; }
+  .turnable-back { fill: transparent; }
+  .sail-floor { fill: none; stroke: var(--global-text-color); stroke-opacity: 0.15; }
+  .sail-shadow { fill: var(--global-text-color); fill-opacity: 0.12; }
   .sail-edge { stroke: var(--global-text-color); stroke-width: 1.5; stroke-linecap: round; }
   .sail-cable { stroke: var(--global-text-color); stroke-width: 1; }
   .sail-strut { stroke: var(--global-text-color); stroke-width: 3.5; stroke-linecap: round; }
   .sail-mark { fill: none; stroke: var(--cosmo-series-2); stroke-width: 2.5; }
 }
 
-.cosmo-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cosmo-plot svg.turnable { cursor: grab; user-select: none; }
+.cosmo-plot svg.zoomable { overflow: hidden; }
+.sail-view { position: relative; }
+.sail-zoom { position: absolute; z-index: 2; top: 0; right: 0; display: flex; gap: 0.3em; }
+.sail-zoom .cosmo-button { width: 2.4em; height: 2.4em; padding: 0; font-size: 0.85em; }
+.cosmo-plot svg.turnable:active { cursor: grabbing; }
+.cosmo-plot svg.turnable:focus-visible { outline: 3px solid var(--cosmo-series-1); outline-offset: 2px; }
+.page__content table.cosmo-table--best tbody tr:first-child td { background: color-mix(in oklab, var(--sail-best) 16%, var(--cosmo-surface)); font-weight: bold; }
 .cosmo-key--dot { width: 0.65em; height: 0.65em; border-radius: 50%; background: var(--cosmo-series-1); }
-.cosmo-key--dot2 { background: var(--cosmo-series-2); }
-.cosmo-key--outline { width: 0.9em; height: 0.8em; border: 1.5px solid var(--global-text-color); border-bottom: 0; }
+.cosmo-key--response { opacity: 0.35; }
+.cosmo-key--test { background: var(--sail-test); }
+.cosmo-key--close { background: var(--sail-close); }
+.cosmo-key--lognormal { width: 1.4em; border-top: 2px solid var(--global-text-color); }
+.cosmo-key--gamma { width: 1.4em; border-top: 2px dashed var(--cosmo-series-2); }
+.cosmo-key--here { width: 0.75em; height: 0.75em; border-radius: 50%; background: var(--global-text-color); }
+.cosmo-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sail-choice { display: flex; flex-wrap: wrap; gap: 0.3em; align-items: center; margin: 0.6em 0; }
+.sail-choice .cosmo-button { padding: 0.45em 0.8em; font-size: 0.75em; background: var(--cosmo-surface); color: var(--global-text-color); border: 1px solid var(--global-text-color); }
+.sail-choice .cosmo-button:disabled { opacity: 0.4; cursor: default; }
+.sail-choice .cosmo-button[aria-pressed="true"], .sail-choice .cosmo-button--main { background: var(--global-text-color); color: var(--global-bg-color); }
+.cosmo-param sub { font-size: 0.8em; line-height: 0; }
 .cosmo-key--soft { width: 1.4em; height: 0.7em; background: var(--cosmo-series-1); opacity: 0.35; }
 .cosmo-key--ramp { width: 6em; height: 0.7em; margin: 0 0.4em; background: linear-gradient(90deg in oklab, var(--sail-low), var(--sail-high)); }
 

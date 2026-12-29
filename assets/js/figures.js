@@ -13,8 +13,24 @@
   }
   function text(parent, x, y, content, anchor = "middle") {
     const node = el("text", { x, y, "text-anchor": anchor }, parent);
-    node.textContent = content;
+    write(node, content);
     return node;
+  }
+  // SVG text with symbols: "σ_mem,max (kPa)" gives an italic σ with the index "mem,max"
+  function write(node, content) {
+    node.textContent = "";
+    content.split(/(\p{L}\u0302?_[a-z,]+)/u).forEach((part, i, all) => {
+      if (!part) return;
+      const back = i > 1 ? { dy: -3 } : {};
+      if (i % 2 === 0) {
+        if (all.length === 1) node.textContent = part;
+        else el("tspan", back, node).textContent = part;
+        return;
+      }
+      const [symbol, index] = part.split("_");
+      el("tspan", { ...(all[i - 1] ? {} : back), "font-style": "italic" }, node).textContent = symbol;
+      el("tspan", { dy: 3, "font-size": "0.8em" }, node).textContent = index;
+    });
   }
   const scale = (d0, d1, r0, r1) => (v) => r0 + ((v - d0) / (d1 - d0)) * (r1 - r0);
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -43,14 +59,14 @@
   tip.hidden = true;
   document.body.appendChild(tip);
 
-  // nearest-value readout: `find(x, y)` returns { label, cx, cy } in SVG units, or null
+  // nearest-value readout: `find(x, y, event)` returns { label, cx, cy } in SVG units, or null
   function hover(root, find) {
     const cursor = el("circle", { class: "cursor", r: 5, visibility: "hidden" }, root);
     const leave = () => { tip.hidden = true; cursor.setAttribute("visibility", "hidden"); };
     root.addEventListener("pointermove", (event) => {
       const rect = root.getBoundingClientRect();
       const ratio = root.viewBox.baseVal.width / rect.width;
-      const hit = find((event.clientX - rect.left) * ratio, (event.clientY - rect.top) * ratio);
+      const hit = find((event.clientX - rect.left) * ratio, (event.clientY - rect.top) * ratio, event);
       if (!hit) return leave();
       cursor.setAttribute("cx", hit.cx);
       cursor.setAttribute("cy", hit.cy);
@@ -87,5 +103,5 @@
     }
   }
 
-  window.Figures = { reduceMotion, el, text, scale, clamp, path, svg, axes, hover, onResize, load };
+  window.Figures = { reduceMotion, el, text, write, scale, clamp, path, svg, axes, hover, onResize, load };
 })();
